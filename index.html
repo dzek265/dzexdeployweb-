@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Buat Website Simple - Đƶɇx Ŧa̷m̷va̷n̷</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="danz.css" />
+  <script src="https://cdn.jsdelivr.net/npm/fflate/umd/index.min.js"></script>
+</head>
+<body>
+
+<!-- Musik autoplay -->
+<audio id="bg-music" src="ya.mp3" autoplay loop></audio>
+<script>
+  const audio = document.getElementById("bg-music");
+
+  // Trik bypass autoplay policy
+  audio.play().catch(() => {
+    setTimeout(() => {
+      audio.play().catch(() => {
+        const resumeAudio = () => {
+          audio.play();
+          document.removeEventListener("mousemove", resumeAudio);
+          document.removeEventListener("touchstart", resumeAudio);
+          document.removeEventListener("scroll", resumeAudio);
+        };
+        document.addEventListener("mousemove", resumeAudio);
+        document.addEventListener("touchstart", resumeAudio);
+        document.addEventListener("scroll", resumeAudio);
+      });
+    }, 100);
+  });
+</script>
+
+<!-- Loading Bar -->
+<div id="loading-bar-container">
+  <div id="loading-bar"></div>
+</div>
+
+<!-- Panel Utama -->
+<div class="container" style="display: none;">
+  <h2>Deployer Web</h2>
+
+  <img src="https://files.catbox.moe/5xapzc.png" alt="Gambar Fitur"
+    style="width:100%; border-radius:12px; aspect-ratio:13/9; object-fit:cover;
+           box-shadow: 0 0 12px rgba(255,255,255,0.1); margin-bottom: 20px;">
+
+  <p style="text-align: center; color: rgba(255,255,255,0.5); font-size: 1rem; font-family: sans-serif; margin-top: 8px;">
+    Credit by Đƶɇx Ŧa̷m̷va̷n̷
+  </p>
+
+  <form id="deployForm">
+    <label>Nama Website</label>
+    <input type="text" id="siteName" placeholder="contoh: webku" required>
+
+    <label>Upload File</label>
+    <input type="file" id="htmlFile" accept=".html,.zip" required>
+
+    <button type="submit">Deploy</button>
+  </form>
+
+  <div id="result"></div>
+
+  <div class="footer">
+    <h4>⏰️ World Time </h4>
+    <div id="world-clock">
+      <div id="clock-jakarta"></div>
+      <div id="clock-london"></div>
+      <div id="clock-ny"></div>
+    </div>
+    <h4>📌 Syarat & Ketentuan</h4>
+    <ul>
+      <li>Tidak boleh mengandung konten ilegal atau phishing.</li>
+      <li>Website akan bersifat publik & gratis.</li>
+      <li>Cukup beri nama & upload filenya, klik tombol deploy.</li>
+    </ul>
+
+    <h4>📢 Kontak Author</h4>
+    <ul>
+      <script>
+      document.write(unescape('%3Cli%3ETelegram%20%E2%80%94%20%3Ca%20href%3D%22https%3A//t.me/afordanz%22%20target%3D%22_blank%22%3ETelegram%20Danz%3C/a%3E%3C/li%3E%0A%20%20%20%20%20%20%20%20%3Cli%3EGithub%20%E2%80%94%20%3Ca%20href%3D%22https%3A//github.com/danzzzzgantengbgt%22%20target%3D%22_blank%22%3EGithub%20Danz%3C/a%3E%3C/li%3E%0A%20%20%20%20%20%20%20%20%3Cli%3ETiktok%20%E2%80%94%20%3Ca%20href%3D%22https%3A//tiktok.com/@afordanz_%22%20target%3D%22_blank%22%3ETiktok%20Danz%3C/a%3E%3C/li%3E'));
+      </script>
+    </ul>
+
+    <script>
+    document.write(unescape('%3Ch4%3E%F0%9F%A7%B8%20Tq%20To%3C/h4%3E%3Cli%3EDanz%20%28Dev%29%3C/li%3E%3Cdiv%20class%3D%22created-by%22%3E%F0%9F%8C%90%20Create%20by%20%3Cstrong%3E%F0%9D%90%83%F0%9D%90%9A%F0%9D%90%A7%F0%9D%90%B3%20%F0%9D%90%8E%F0%9D%90%9F%F0%9D%90%9F%F0%9D%90%96%F0%9D%90%9C%F0%9D%90%96%F0%9D%90%9A%F0%9D%90%A5%3C/strong%3E%3C/div%3E'));
+    </script>
+
+    <div style="text-align: center; color: #888; font-weight: 500; font-family: sans-serif; margin-top: 20px; margin-bottom: 10px;">
+      © Dzex Official
+    </div>
+  </div>
+</div>
+
+<script src="danz.js"></script>
+</body>
+</html>
